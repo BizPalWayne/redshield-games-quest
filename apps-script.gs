@@ -40,11 +40,36 @@ function doPost(e) {
       return json_(write_(players, b.summary));
     }
 
+    // Lesson pre-work: kids save their own concept-check result.
+    if (b.action === 'lesson') {
+      let players = read_().players;
+      if (!players) players = { ian: { name: 'Ian', done: {}, stars: [] }, nick: { name: 'Nick', done: {}, stars: [] } };
+      const p = players[b.player];
+      if (!p || !/^m\d{1,2}$/.test(String(b.module || ''))) return json_({ ok: false, error: 'data' });
+      p.lessons = p.lessons || {};
+      p.lessons[b.module] = {
+        score: Math.max(0, Math.min(20, parseInt(b.score, 10) || 0)),
+        of: Math.max(1, Math.min(20, parseInt(b.of, 10) || 1)),
+        question: String(b.question || '').slice(0, 300),
+        at: Date.now()
+      };
+      return json_(write_(players, null));
+    }
+
     // Everything below needs the Coach PIN.
     if (String(b.pin) !== pin) return json_({ ok: false, error: 'pin' });
 
     if (b.action === 'save') {
       if (!b.players || !b.players.ian || !b.players.nick) return json_({ ok: false, error: 'data' });
+      // The kids' own changes (look and lesson pre-work) live on the server, so a Coach
+      // save from a page loaded earlier can't wipe them. A reset clears them on purpose.
+      const stored = read_().players || {};
+      ['ian', 'nick'].forEach(k => {
+        const s = stored[k];
+        if (!s || b.reset === k) return;
+        ['avatar', 'color', 'game'].forEach(f => { if (s[f] !== undefined) b.players[k][f] = s[f]; });
+        b.players[k].lessons = Object.assign({}, b.players[k].lessons || {}, s.lessons || {});
+      });
       return json_(write_(b.players, b.summary));
     }
     if (b.action === 'setPin') {
@@ -73,11 +98,11 @@ function write_(players, summary) {
   const now = new Date();
   s.getRange('A2:B2').setValues([[JSON.stringify(players), now]]);
   if (Array.isArray(summary) && summary.length) {
-    const rows = summary.slice(0, 10).map(r => r.slice(0, 8).map(clean_));
-    while (rows.some(r => r.length < 8)) rows.forEach(r => { while (r.length < 8) r.push(''); });
+    const rows = summary.slice(0, 10).map(r => r.slice(0, 9).map(clean_));
+    rows.forEach(r => { while (r.length < 9) r.push(''); });
     const t = sheet_(SUMMARY);
-    t.getRange(2, 1, rows.length, 8).setValues(rows);
-    t.getRange('J1').setValue('Last update: ' + now);
+    t.getRange(2, 1, rows.length, 9).setValues(rows);
+    t.getRange('K1').setValue('Last update: ' + now);
   }
   return { ok: true, updated: now.toISOString() };
 }

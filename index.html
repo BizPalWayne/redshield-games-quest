@@ -153,6 +153,9 @@
   canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:90}
   .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(120px);background:var(--panel);border:2px solid var(--gold);padding:12px 18px;border-radius:14px;font-weight:800;z-index:95;transition:transform .35s cubic-bezier(.2,1.3,.4,1)}
   .toast.show{transform:translateX(-50%) translateY(0)}
+  .lessonRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-4px 0 16px}
+  .lessonRow .btn{text-decoration:none;font-size:14px}
+  .lessonOk{color:var(--good);font-weight:800;font-size:14px}.lessonNo{color:var(--muted);font-size:14px}
   .coachBar{display:none;margin:-10px 0 18px;padding:10px 14px;border-radius:14px;background:#3ddc9722;border:2px solid #3ddc9766;font-size:14px;align-items:center;gap:10px;flex-wrap:wrap}
   body.coach .coachBar{display:flex}
 </style>
@@ -165,6 +168,7 @@
     <div class="logo">REDSHIELD <span>GAMES</span> STUDIO<small>SEASON 1 · 12-WEEK QUEST</small></div>
     <div class="hdrBtns">
       <span class="sync" id="sync">Connecting…</span>
+      <a class="btn" href="lessons/" style="text-decoration:none">📚 Lessons</a>
       <button class="btn" id="soundBtn" title="Sound on/off">🔊</button>
       <button class="btn" id="coachBtn">🔒 Coach mode</button>
     </div>
@@ -259,7 +263,7 @@ function normalise(players){
   const f = freshPlayers(), out = {};
   ["ian","nick"].forEach(k=>{
     const p = (players && players[k]) || {};
-    out[k] = Object.assign({}, f[k], p, {done: p.done || {}, stars: Array.isArray(p.stars) ? p.stars : []});
+    out[k] = Object.assign({}, f[k], p, {done: p.done || {}, stars: Array.isArray(p.stars) ? p.stars : [], lessons: p.lessons || {}});
   });
   return out;
 }
@@ -281,7 +285,7 @@ const levelOf = x => Math.min(Math.floor(x/XP_LEVEL)+1, 13);
 const rankOf = l => RANKS[Math.min(l-1,RANKS.length-1)];
 const esc = s => String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const summary = () => Object.values(P).map(p=>{ const x=xpOf(p), l=levelOf(x), cw=current(p);
-  return [p.name, p.game||"", l, rankOf(l), x, WEEKS.filter((_,w)=>weekDone(p,w)).length, cw>=12?"Done":cw+1, p.stars.length]; });
+  return [p.name, p.game||"", l, rankOf(l), x, WEEKS.filter((_,w)=>weekDone(p,w)).length, cw>=12?"Done":cw+1, p.stars.length, Object.keys(p.lessons||{}).length]; });
 
 /* ---------- Server ---------- */
 async function apiGet(){
@@ -307,13 +311,13 @@ async function load(quiet){
   }catch(e){ setSync("bad","🔴 Can't reach the progress sheet"); if(!quiet) toast("Couldn't load progress. Check the internet."); }
 }
 // Save after a Coach change. prev = state to roll back to if it fails.
-async function pushSave(prev){
+async function pushSave(prev, reset){
   if(!API){ L.players=P; saveLocal(); return true; }
   setSync("warn","⏳ Saving…");
   try{
-    const d = await apiPost({action:"save", pin:coachPin, players:P, summary:summary()});
+    const d = await apiPost({action:"save", pin:coachPin, players:P, summary:summary(), reset:reset||null});
     if(!d.ok) throw new Error(d.error);
-    lastSync = d.updated; setSync("ok","🟢 Saved " + timeStr(d.updated)); return true;
+    lastSync = null; setSync("ok","🟢 Saved " + timeStr(d.updated)); setTimeout(()=>load(true), 1500); return true;
   }catch(e){
     P = prev; render();
     if(e.message==="pin"){ coach=false; coachPin=null; render(); toast("PIN has changed. Unlock Coach mode again."); }
@@ -398,6 +402,7 @@ function renderPlayers(){
         <div class="stat">⚡ Total XP <b>${x}</b></div>
         <div class="stat">🧩 Power-ups <b>${pw}/12</b></div>
         <div class="stat">⭐ Stars <b>${p.stars.length}</b></div>
+        <div class="stat">📚 Lessons <b>${Object.keys(p.lessons||{}).length}/13</b></div>
         <div class="stat">📍 ${cw>=12 ? "<b>Season complete!</b>" : `Week <b>${cw+1}</b>`}</div>
       </div>
       <div class="inv">${WEEKS.map((wk,w)=>`<div class="slot ${weekDone(p,w)?"got":""}" title="${wk.power}">${wk.icon}</div>`).join("")}</div>
@@ -433,6 +438,14 @@ function renderMap(){
 }
 
 /* ---------- Quest modal ---------- */
+const LESSONS_READY = ["m0","m1"];
+function lessonBlock(p,w){
+  const id = "m"+(w+1), s = p.lessons && p.lessons[id];
+  if(!LESSONS_READY.includes(id)) return `<div class="note" style="margin:-6px 0 14px">📚 Lesson for this week coming soon</div>`;
+  return `<div class="lessonRow"><a class="btn" href="lessons/module-${w+1}.html">📚 Open the Module ${w+1} lesson</a>
+    <span class="${s?"lessonOk":"lessonNo"}">${s ? `✓ Pre-work done (${s.score}/${s.of})` : "Pre-work not done yet"}</span></div>
+    ${s && s.question ? `<div class="note" style="text-align:left;margin:-4px 0 14px">❓ <b>Question for the Coach:</b> ${esc(s.question)}</div>` : ""}`;
+}
 function worldOf(w){ return WORLDS.find(W=>W.weeks.includes(w)); }
 function openQuest(w){
   const p=P[L.sel], wk=WEEKS[w], W=worldOf(w), lock=!unlocked(p,w);
@@ -442,6 +455,7 @@ function openQuest(w){
     <div class="qHead"><div class="qIcon">${lock?"🔒":wk.icon}</div>
       <div><div class="qWeek">WEEK ${w+1} · ${W.phase.toUpperCase()}</div><div class="qTitle">${wk.power}</div></div></div>
     <div class="problem"><small>THIS WEEK'S CUSTOMER PROBLEM</small>"${wk.problem}"</div>
+    ${lessonBlock(p,w)}
     ${lock ? `<div class="note" style="font-size:16px">🔒 Finish <b>Week ${w}</b> to unlock this quest.</div>` : `
     <ul class="tasks">${wk.tasks.map((t,i)=>`<li class="task ${isDone(p,w,i)?"on":""} ${coach?"click":""}" data-t="${i}">
       <span class="box">${isDone(p,w,i)?"✓":""}</span><span class="tt">${t}</span><span class="xp">+${XP_TASK} XP</span></li>`).join("")}</ul>
@@ -564,7 +578,7 @@ $("#settingsBtn").onclick=()=>{
   m.querySelector("#refresh").onclick=()=>{ closeGen(); lastSync=null; load(); };
   m.querySelectorAll("[data-reset]").forEach(b=>{ let armed=false; b.onclick=()=>{
     if(!armed){ armed=true; b.textContent="Tap again to confirm"; return; }
-    const k=b.dataset.reset, prev=clone(P); P[k]=freshPlayers()[k]; closeGen(); render(); pushSave(prev); toast(`${P[k].name} reset`);
+    const k=b.dataset.reset, prev=clone(P); P[k]=freshPlayers()[k]; closeGen(); render(); pushSave(prev, k); toast(`${P[k].name} reset`);
   }; });
 };
 

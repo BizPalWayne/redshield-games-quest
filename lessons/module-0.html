@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 0: Studio Setup · Redshield Games Studio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="../">◀ QUEST MAP</a>
+    <div class="who">Who's learning? <button data-who="ian">Ian</button><button data-who="nick">Nick</button></div>
+  </div>
+
+  <section class="hero">
+    <div class="icon">🧰</div>
+    <div class="kicker">MODULE 0 · STUDIO SETUP · SKILLS</div>
+    <h1>Get your studio ready</h1>
+    <p>Every game studio starts with a desk, tools and rules. This week you set up yours, so on Wednesday we can start making games.</p>
+    <div class="problem"><small>THE CUSTOMER PROBLEM</small>"We hired a new game developer, but nothing is installed and nobody knows how the studio works."</div>
+    <div class="flow">
+      <div><b>1 · LEARN AND SET UP</b>Before Wed 9 Dec · about 45 min</div>
+      <div><b>2 · MEET</b>Wed 9 Dec, 9pm · first half of the Meet</div>
+      <div><b>3 · DO</b>Start Module 1's tasks</div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <h2 class="part"><span>PART 1</span>LEARN BEFORE WEDNESDAY</h2>
+  <div class="bar" id="readBar"><i></i></div><div class="status" id="readPct"></div>
+
+  <div class="card" data-c="flip">
+    <div class="tag">IDEA 1</div>
+    <h3>How our studio works: learn → meet → build</h3>
+    <p>We use a <b>flipped classroom</b>. Instead of learning on the call and doing homework after, you flip it:</p>
+    <ol>
+      <li><b>Learn first, on your own.</b> Before each Wednesday, open that week's lesson page (like this one), read the ideas, try the mini activities, and do the concept check at the bottom.</li>
+      <li><b>Meet on Wednesday at 9pm.</b> We don't spend the call on teaching. We talk about what you learned, solve problems together, and agree your 3 tasks for the week.</li>
+      <li><b>Build during the week.</b> You do your 3 tasks. Your Coach ticks them on the quest map at the next Meet, and you earn XP and power-ups.</li>
+    </ol>
+    <div class="try"><b>Try this:</b> open the <a href="../">quest map</a> and find your player card. What level are you now? What's the first power-up you can win?</div>
+  </div>
+
+  <div class="card" data-c="tools">
+    <div class="tag">IDEA 2</div>
+    <h3>Your studio tools</h3>
+    <ul>
+      <li><b>GDevelop:</b> the game engine you'll build your game in. You make games with <i>events</i> ("when this happens, do that"), not typed code.</li>
+      <li><b>Google Calendar:</b> every Wednesday Meet is in there. Your job is to turn up on time, without being reminded.</li>
+      <li><b>Google Tasks:</b> where your 3 tasks for the week live. You tick them off as you go.</li>
+      <li><b>Your journal:</b> a Google Doc in your Studio folder. Before each Meet, write what the problem was, what you tried, and what worked.</li>
+      <li><b>The quest map:</b> shows your level, XP and power-ups. Only your Coach can tick tasks.</li>
+      <li><b>Claude:</b> your Coach uses it to give you hints, not answers, during Meets. Bring your questions.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-c="rules">
+    <div class="tag">IDEA 3</div>
+    <h3>Studio rules</h3>
+    <ul>
+      <li><b>Stay safe:</b> never put your full name, school, address or photos of yourself in a game, a chat or an online form.</li>
+      <li><b>Ask first:</b> anything that costs money, gets downloaded, or goes public needs your Coach's OK.</li>
+      <li><b>Only use art and sound you're allowed to use.</b> Free doesn't always mean you can use it in a game you sell. Check the licence and write down where it came from.</li>
+      <li><b>Hints, not answers:</b> when you ask for help (from your Coach, Claude or GDevelop's AI), ask for a hint first. You learn by fixing things yourself.</li>
+      <li><b>Being stuck is normal.</b> Write down what you tried. That's what real developers do.</li>
+    </ul>
+  </div>
+
+  <div class="card" data-c="setup">
+    <div class="tag">SET UP (DO BEFORE WEDNESDAY)</div>
+    <h3>Your setup checklist</h3>
+    <ol>
+      <li>Install GDevelop on your MacBook from <a href="https://gdevelop.io/download" target="_blank" rel="noopener">gdevelop.io/download</a>. Ask an adult before you install anything.</li>
+      <li>Open GDevelop and create a free account (with an adult's help).</li>
+      <li>In GDevelop, open any example game from the start screen, click Preview and play it.</li>
+      <li>Open Google Calendar and find "Redshield Games Studio: weekly Meet" on Wednesday at 9pm.</li>
+      <li>Open Google Tasks and add a task: "Finish Module 1 lesson before Wednesday".</li>
+      <li>Open your journal doc in your Studio folder and write your first line: "My name is … and the kind of game I like most is …"</li>
+    </ol>
+    <div class="try"><b>Stuck?</b> Write down exactly which step and what you saw on screen. We'll fix it together on Wednesday.</div>
+  </div>
+
+  <h2 class="part"><span>CHECK</span>CONCEPT CHECK</h2>
+  <p>Answer all 4 questions, then save. Your Coach will see you're ready.</p>
+  <div id="quiz"></div>
+  <p class="status" id="score"></p>
+  <p><b>One question for your Coach</b> (optional):</p>
+  <textarea id="coachQ" maxlength="300" placeholder="Something you're curious or stuck about"></textarea>
+  <p><button class="btn" id="submit" disabled>Save my pre-work ✓</button></p>
+  <div class="msg" id="msg"></div>
+
+  <h2 class="part"><span>PART 2</span>ON WEDNESDAY'S MEET</h2>
+  <ol class="agenda">
+    <li>Hello, and how the studio works: quest map, lessons, journal <span class="min">5 min</span></li>
+    <li>Screen-share check: GDevelop open, the Meet in your calendar, your task in Google Tasks <span class="min">10 min</span></li>
+    <li>Agree the studio rules out loud <span class="min">5 min</span></li>
+    <li>Then straight into Module 1: what makes a game fun <span class="min">rest of the Meet</span></li>
+  </ol>
+
+  <h2 class="part"><span>PART 3</span>AFTER THE MEET</h2>
+  <div class="task"><div class="n">→</div><div>Start your Module 1 tasks (on the Module 1 page)<small>Your setup is done once your Coach has seen it working on screen.</small></div></div>
+
+  <details class="coach">
+    <summary>🧑‍🏫 Coach notes</summary>
+    <h4>Goal</h4>
+    <p>Both boys have working tools and know the weekly rhythm before the first real module. Keep it short: Module 1 takes most of the first Meet.</p>
+    <h4>Check on screen</h4>
+    <ul><li>GDevelop opens and an example runs in Preview</li><li>The Meet is in their calendar (they've accepted the invite)</li><li>A task exists in Google Tasks</li><li>The journal opens and has a first line</li><li>Pre-work saved on this page (the status line at the top shows it)</li></ul>
+    <h4>Likely sticking points</h4>
+    <ul><li>macOS blocking the GDevelop install ("can't be opened"): System Settings → Privacy &amp; Security → Open Anyway</li><li>Supervised Google accounts not showing shared folders: check the share went to the right address</li><li>GDevelop account sign-up asking for an email: use the supervised Gmail with your help</li></ul>
+    <h4>Questions to ask</h4>
+    <ul><li>"Which step was hardest, and how did you get past it?"</li><li>"What will you do if you get stuck between Meets?"</li></ul>
+  </details>
+</div>
+<script>
+window.LESSON = {id:"m0", quiz:[
+  {q:"In our flipped classroom, what do you do BEFORE Wednesday's Meet?", options:["Nothing, the Coach teaches everything on the call","Read the lesson page, try the activities and do the concept check","Finish building the whole game"], answer:1, why:"Learn first, then we use the Meet to talk, solve problems and plan your tasks."},
+  {q:"Who can tick your tasks on the quest map?", options:["You","Your brother","Your Coach"], answer:2, why:"Only the Coach can unlock tasks, after seeing your work on the Meet."},
+  {q:"You find a cool free song online. Can you put it in your game?", options:["Yes, free means anyone can use it","Only if the licence says you can use it in a game you sell","Only if nobody will notice"], answer:1, why:"Free to listen isn't the same as free to use in a product. Always check the licence and note where it came from."},
+  {q:"You're stuck on a problem. What's the best first move?", options:["Ask for the full answer","Give up and start a new game","Write what you tried, then ask for a hint"], answer:2, why:"Real developers get stuck all the time. Noting what you tried and asking for a hint helps you learn to fix it yourself."}
+]};
+</script>
+<script src="lesson.js"></script>
+</body>
+</html>

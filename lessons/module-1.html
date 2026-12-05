@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: What Makes a Game Fun · Redshield Games Studio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="../">◀ QUEST MAP</a>
+    <div class="who">Who's learning? <button data-who="ian">Ian</button><button data-who="nick">Nick</button></div>
+  </div>
+
+  <section class="hero">
+    <div class="icon">💡</div>
+    <div class="kicker">MODULE 1 · WEEK 1 · MAKE · POWER-UP: IDEA SPARK</div>
+    <h1>What makes a game fun?</h1>
+    <p>Before you build a game, you need to know why people keep playing. This week you learn to look at games like a designer, then pick your own idea.</p>
+    <div class="problem"><small>THE CUSTOMER PROBLEM</small>"I want a game people actually want to play. What kind should it be?"</div>
+    <div class="flow">
+      <div><b>1 · LEARN</b>Before Wed 9 Dec · about 30 min</div>
+      <div><b>2 · MEET</b>Wed 9 Dec, 9pm · second half of the Meet</div>
+      <div><b>3 · DO</b>Your 3 tasks, by Wed 16 Dec</div>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <h2 class="part"><span>PART 1</span>LEARN BEFORE WEDNESDAY</h2>
+  <div class="bar" id="readBar"><i></i></div><div class="status" id="readPct"></div>
+
+  <div class="card" data-c="loop">
+    <div class="tag">IDEA 1</div>
+    <h3>Every game has a core loop</h3>
+    <p>The <b>core loop</b> is the thing you do again and again. It has three parts:</p>
+    <ol><li><b>Do</b>: the action (tap, jump, swipe, aim)</li><li><b>Get</b>: the reward (points, coins, a new level, a cool sound)</li><li><b>Want more</b>: the reason to go again (beat your score, unlock something)</li></ol>
+    <div class="example"><b>Example: a tap-to-fly game.</b> Tap to flap (do) → get through a gap and score a point (get) → "I can beat 12!" (want more).</div>
+    <div class="example"><b>Example: a catching game.</b> Move the basket (do) → catch falling fruit for points (get) → it falls faster and you want to see how far you get (want more).</div>
+    <div class="try"><b>Try this:</b> think of your favourite game. Say its core loop in one breath: "I ___, I get ___, and I want to ___."</div>
+  </div>
+
+  <div class="card" data-c="fun">
+    <div class="tag">IDEA 2</div>
+    <h3>Four things that make a game fun</h3>
+    <ul>
+      <li><b>A clear goal.</b> You know what you're trying to do within 5 seconds.</li>
+      <li><b>The right challenge.</b> Too easy is boring, too hard makes you quit. Good games start easy and get harder slowly.</li>
+      <li><b>Quick feedback.</b> Something happens right away when you do something: a sound, a flash, a number going up. Designers call this "juice".</li>
+      <li><b>"One more go."</b> A round is short, and losing makes you want to try again, not throw the phone.</li>
+    </ul>
+    <div class="try"><b>Try this:</b> next time you play a game, notice one moment where it gives you juice (a sound, a shake, a sparkle). Why does it feel good?</div>
+  </div>
+
+  <div class="card" data-c="size">
+    <div class="tag">IDEA 3</div>
+    <h3>Pick a game you can actually finish</h3>
+    <p>You have about 4 weeks of building time. Great first mobile games are small:</p>
+    <ul>
+      <li><b>Tapper:</b> tap at the right moment (fly, jump, smash)</li>
+      <li><b>Runner:</b> your character runs and you jump or slide over things</li>
+      <li><b>Catcher or dodger:</b> catch the good things, avoid the bad</li>
+      <li><b>Simple puzzle:</b> match, sort or connect, with levels that get harder</li>
+    </ul>
+    <p><b>Avoid for now:</b> open worlds, multiplayer, long stories, and anything with lots of characters. They're fun to play but take teams years to make.</p>
+  </div>
+
+  <div class="card" data-c="pitch">
+    <div class="tag">IDEA 4</div>
+    <h3>Say your idea in one sentence</h3>
+    <p>A <b>pitch</b> is your game in one sentence. If you can't say it simply, it's probably too big. Use this pattern:</p>
+    <div class="example"><b>In</b> [game name], <b>you</b> [action] <b>to</b> [goal], <b>but</b> [challenge].</div>
+    <div class="example">"In <i>Space Snack</i>, you move a hungry rocket to catch falling stars, but asteroids fall faster and faster."</div>
+    <div class="try"><b>Try this:</b> write two different pitches in your journal. You'll choose one this week.</div>
+  </div>
+
+  <div class="card" data-c="gdevelop">
+    <div class="tag">IDEA 5</div>
+    <h3>First look at GDevelop</h3>
+    <p>GDevelop games are built from <b>objects</b> (things on screen, like a player, coins or enemies) and <b>events</b>, which are rules written as <b>"when this happens → do that"</b>.</p>
+    <div class="example">When the player touches a coin → delete the coin and add 1 to the score.</div>
+    <p>GDevelop has ready-made example games and step-by-step tutorials. Browse the <a href="https://wiki.gdevelop.io/gdevelop5/tutorials" target="_blank" rel="noopener">GDevelop tutorials</a> and pick a short beginner one.</p>
+  </div>
+
+  <h2 class="part"><span>CHECK</span>CONCEPT CHECK</h2>
+  <p>Answer all 5 questions, then save. Your Coach will see you're ready.</p>
+  <div id="quiz"></div>
+  <p class="status" id="score"></p>
+  <p><b>One question for your Coach</b> (optional):</p>
+  <textarea id="coachQ" maxlength="300" placeholder="Something you're curious or stuck about"></textarea>
+  <p><button class="btn" id="submit" disabled>Save my pre-work ✓</button></p>
+  <div class="msg" id="msg"></div>
+
+  <h2 class="part"><span>PART 2</span>ON WEDNESDAY'S MEET</h2>
+  <ol class="agenda">
+    <li>Each of you: say the core loop of your favourite game in one breath <span class="min">5 min</span></li>
+    <li>Talk about the concept check: anything surprising or confusing? <span class="min">5 min</span></li>
+    <li>Brainstorm: 3 small game ideas each, using the "pick a game you can finish" list <span class="min">10 min</span></li>
+    <li>Agree your 3 tasks for the week and add them to Google Tasks <span class="min">5 min</span></li>
+  </ol>
+
+  <h2 class="part"><span>PART 3</span>YOUR 3 TASKS (BY WED 16 DEC)</h2>
+  <div class="task"><div class="n">1</div><div>Play 5 mobile games and write what makes each fun<small>For each one, write in your journal: its core loop, one thing that's fun, one thing that's annoying. A small table works well.</small></div></div>
+  <div class="task"><div class="n">2</div><div>Finish a GDevelop template tutorial<small>Pick a beginner tutorial or example, make it work, then change one thing (speed, a picture, a rule). Be ready to show it on screen.</small></div></div>
+  <div class="task"><div class="n">3</div><div>Write a one-sentence pitch for your game<small>Use the pattern from Idea 4. Choose your best idea and write it at the top of your journal.</small></div></div>
+  <p class="status">Finish all 3 and your Coach unlocks the 💡 <b>Idea Spark</b> power-up on Wed 16 Dec.</p>
+
+  <details class="coach">
+    <summary>🧑‍🏫 Coach notes</summary>
+    <h4>Learning objectives</h4>
+    <ul><li>Describe a core loop (do, get, want more)</li><li>Compare games and say what makes them fun</li><li>Build and change a GDevelop template</li><li>Pitch an idea in one sentence</li></ul>
+    <h4>Questions to ask on the Meet</h4>
+    <ul><li>"What's the core loop of the game you played most this week?"</li><li>"Which of your ideas could you finish in 4 weeks? Why?"</li><li>"What's the 'one more go' moment in your idea?"</li></ul>
+    <h4>Likely sticking points</h4>
+    <ul><li>Ideas that are too big (open world, multiplayer, story games): ask them to shrink it to the one action that's fun, and save the rest for a "Season 2" list</li><li>Both boys wanting the same idea: fine at this stage, but nudge each to his own twist</li><li>A tutorial that's too long: let them stop once something works and they've changed one thing</li></ul>
+    <h4>Finished when</h4>
+    <p>Notes on 5 games in the journal, a changed template shown on screen, and a pitch said out loud on Wed 16 Dec.</p>
+  </details>
+</div>
+<script>
+window.LESSON = {id:"m1", quiz:[
+  {q:"What are the three parts of a core loop?", options:["Start, middle, end","Do, get, want more","Draw, code, sell"], answer:1, why:"You do an action, you get a reward, and you want to go again. That loop is what keeps people playing."},
+  {q:"A game is really hard from the very first second. What's the most likely result?", options:["Players feel proud","Players quit early","Players play for hours"], answer:1, why:"Good games start easy and get harder slowly, so players learn before the challenge ramps up."},
+  {q:"What do game designers mean by 'juice'?", options:["Quick, satisfying feedback like sounds, flashes and shakes","A drink for long coding sessions","The game's price"], answer:0, why:"Juice is the instant feedback that makes an action feel good."},
+  {q:"Which idea is the best size for your first game?", options:["A huge open world with 50 characters","An online multiplayer battle game","A catching game where things fall faster and faster"], answer:2, why:"Small games with one fun action can be finished in a few weeks. The others take teams years."},
+  {q:"In GDevelop, what is an event?", options:["A party when you finish your game","A rule: when this happens, do that","A picture of your character"], answer:1, why:"Events are GDevelop's rules: a condition (when this happens) and an action (do that)."}
+]};
+</script>
+<script src="lesson.js"></script>
+</body>
+</html>

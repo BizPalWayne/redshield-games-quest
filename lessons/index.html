@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lessons · Redshield Games Studio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/press-start-2p@5/index.css">
+<link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="home" href="../">◀ QUEST MAP</a></div>
+  <section class="hero">
+    <div class="icon">📚</div>
+    <div class="kicker">REDSHIELD GAMES STUDIO · SEASON 1</div>
+    <h1>Lessons</h1>
+    <p>Each week: <b>learn</b> the lesson before Wednesday, <b>meet</b> at 9pm to talk and plan, then <b>do</b> your 3 tasks. New lessons appear here a fortnight at a time.</p>
+  </section>
+  <div class="toc" id="toc"></div>
+</div>
+<script>
+(() => {
+const API = "https://script.google.com/macros/s/AKfycbwnQ_oDhQWAZiyekYjAaOjwZC3YlaR7Zk1zaGaKpgKhHcyvFCpFrZBWD5uwq8UCX0YrQA/exec";
+const MODS = [
+  ["m0","🧰","Module 0: Studio setup","Learn by Wed 9 Dec",true],
+  ["m1","💡","Module 1: What makes a game fun","Learn by Wed 9 Dec",true],
+  ["m2","🔬","Module 2: Think small, finish big","Learn by Wed 16 Dec",false],
+  ["m3","🛡️","Module 3: Money before making","Learn by Wed 23 Dec",false],
+  ["m4","👟","Module 4: Making things move","Learn by Wed 30 Dec",false],
+  ["m5","⚙️","Module 5: Rules and rewards","Learn by Wed 6 Jan",false],
+  ["m6","🎨","Module 6: Look and sound","Learn by Wed 13 Jan",false],
+  ["m7","📡","Module 7: Test with real people","Learn by Wed 20 Jan",false],
+  ["m8","🎫","Module 8: Getting into the store","Learn by Wed 27 Jan",false],
+  ["m9","⚡","Module 9: Squash the bugs","Learn by Wed 3 Feb",false],
+  ["m10","🔦","Module 10: Be found","Learn by Wed 10 Feb",false],
+  ["m11","🚀","Module 11: Launch day","Learn by Wed 17 Feb",false],
+  ["m12","🪙","Module 12: Did it pay?","Learn by Wed 24 Feb",false],
+];
+let players = null;
+function render(){
+  document.getElementById("toc").innerHTML = MODS.map(([id,ic,t,d,ready]) => {
+    const st = ["ian","nick"].map(k => { const s = players && players[k] && players[k].lessons && players[k].lessons[id];
+      return `${k==="ian"?"Ian":"Nick"} ${s ? "<b>✓</b>" : "·"}`; }).join(" &nbsp; ");
+    return `<a class="mod ${ready?"":"soon"}" href="module-${id.slice(1)}.html"><span class="i">${ic}</span>
+      <span><b>${t}</b><br><span class="d">${ready ? d : "Coming soon"}</span></span><span class="s">${ready ? st : ""}</span></a>`;
+  }).join("");
+}
+render();
+fetch(API + "?t=" + Date.now()).then(r => r.json()).then(d => { if(d.ok){ players = d.players; render(); } }).catch(() => {});
+})();
+</script>
+</body>
+</html>
